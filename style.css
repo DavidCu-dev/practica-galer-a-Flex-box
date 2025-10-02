@@ -1,0 +1,63 @@
+body{
+    margin: 0;
+    max-width: 100%;
+    background-color: lightcoral;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.contenedor{
+    background-color: bisque;
+    padding: 16px;
+    margin: 0;
+    width: 100%;
+    max-width: 100%;
+}
+
+.carrusel{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    border-width: 1px;
+    border-style: solid;
+    border-color: black;
+}
+
+.item{
+    height: 120px;
+    width: 60px;
+    background-color: aqua;
+    border-width: 1px;
+    border-style: solid;
+    border-color: black;
+}
+
+@media (min-widht: 768px) and (max-widht: 1023px){
+    .contenedor{ width: 80%;}
+}
+
+@media (min-widht: 1024px){
+    .contenedor{ width: 600px;}
+}
+
+.item{
+      flex: 0 0 calc(100%);
+      max-width: calc(100%);
+    }
+
+    /* Tablet: 2 por fila */
+    @media (min-width: 768px) and (max-width: 1023px){
+      .item{
+        flex: 0 0 calc((100% - 10px) / 2);
+        max-width: calc((100% -10px) / 2);
+      }
+    }
+
+    /* Escritorio: 4 por fila */
+    @media (min-width: 1024px){
+      .item{
+        flex: 0 0 calc((100% - (3 * 10px)) / 4);
+        max-width: calc((100% - (3 * 10px)) / 4);
+      }
+    }
